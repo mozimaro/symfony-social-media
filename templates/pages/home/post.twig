@@ -1,0 +1,39 @@
+{% macro render(post, userId) %}
+<!--============ Post Card ======================  -->
+<div class="post">
+    <div class="post__header">
+        <img
+            src="{{ asset('uploads/users/user-image.png') }}"
+            class="post__header__user-image"
+            alt="user__image"
+        />
+        <span class="header__user__username">
+            {{ post.user.username }}
+        </span>
+
+        {% if post.user.id == userId %}
+        <div class="post__user__action">
+            <button type="button" class="btn btn-outline-secondary">
+                Edit
+            </button>
+            <button type="button" class="btn btn-outline-danger">Delete</button>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="post__main">
+        <img
+            src="{{ asset(post.image) }}"
+            alt="post-image"
+            class="post__main__image"
+        />
+
+        <span class="post__main__title">{{ post.title }}</span>
+        <p class="post__main__description">
+            {{ post.description }}
+        </p>
+    </div>
+
+    <hr />
+</div>
+{% endmacro %}

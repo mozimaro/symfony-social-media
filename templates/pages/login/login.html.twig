@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %} {% block title %} Login {% endblock %} {% block
+stylesheets %}
+<!--============ Stylesheets ======================  -->
+<link rel="stylesheet" href="{{ asset('css/login.css') }}" />
+<!--============// Stylesheets //======================  -->
+{% endblock %} {% block body %}
+<!--============ Block Body ======================  -->
+
+<div class="login">
+    <div class="login__container">
+        <div class="login__wrapper">
+            <h1 class="login__title">Login</h1>
+            <form
+                method="post"
+                action="{{ path('login_user') }}"
+                class="login__form"
+            >
+                <div>
+                    <label for="email" class="form-label">Email address</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        placeholder="Enter email"
+                        value="yassine.b.azouz@gmail.com"
+                    />
+                    <div
+                        id="login__error-email"
+                        class="text-danger small mt-1"
+                    ></div>
+                </div>
+                <div>
+                    <label for="password" class="form-label">Password</label>
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        name="password"
+                        placeholder="Enter Password"
+                        value="123456"
+                    />
+                    <div
+                        id="login__error-password"
+                        class="text-danger small mt-1"
+                    ></div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100"
+                    id="login-submit-button"
+                >
+                    Login
+                </button>
+            </form>
+
+            <p class="login__footer">
+                Don't have an account?
+                <a href="{{ path('register_page') }}">Register</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!--============ Block Javascript ======================  -->
+{% block Javascript %}
+<script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>
+<script src="{{ asset('javascript/schema/authSchema.js') }}"></script>
+<!-- <script src="{{ asset('javascript/services/authServices.js') }}"></script> -->
+<script src="{{ asset('javascript/pages/login.js') }}"></script>
+{% endblock %}
+<!--============// Block Javascript //======================  -->
+<!--============// Block Body //======================  -->
+
+{% endblock %}

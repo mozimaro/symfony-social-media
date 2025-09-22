@@ -1,0 +1,41 @@
+.home {
+    width: 100%;
+    background-color: #ede9fe;
+}
+
+.home__container {
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+}
+.home__wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.posts {
+    width: 100%;
+}
+.posts__container {
+    margin-left: auto;
+    margin-right: auto;
+}
+.posts__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.create__post__button {
+    position: fixed;
+    bottom: 20%;
+    right: 5%;
+    z-index: 1;
+    background-color: transparent;
+    border: none;
+}
+.create__post__icon {
+    color: var(--secondColor);
+    font-size: 50px;
+}

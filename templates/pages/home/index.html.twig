@@ -1,0 +1,134 @@
+{% extends 'base.html.twig' %} {% import 'pages/home/post.twig' as PostMacro %}
+{% block title %} Home {% endblock %} {% block stylesheets %}
+<!--============ Block Stylesheets ======================  -->
+<link rel="stylesheet" href="{{ asset('css/home.css') }}" />
+<link rel="stylesheet" href="{{ asset('css/post.css') }}" />
+<!--============// Block Stylesheets //======================  -->
+{% endblock %} {% block header %}
+<!--============ Block Header Component ======================  -->
+{% include 'components/header.html.twig' %}
+<!--============// Block Header Component //======================  -->
+{% endblock %} {% block body %}
+<!--============ Block Body ======================  -->
+<!-- ===== Create Post Modal ========= -->
+
+<button
+    type="button"
+    class="create__post__button"
+    data-bs-toggle="modal"
+    data-bs-target="#create-post"
+>
+    <i class="fa-solid fa-circle-plus create__post__icon"></i>
+</button>
+<div
+    class="modal fade"
+    id="create-post"
+    tabindex="-1"
+    aria-labelledby="create-postLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="create-postLabel">New Post</h5>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+            </div>
+            <div class="modal-body">
+                <form class="create__post__form">
+                    <div class="create__post__form__filed">
+                        <label for="recipient-name" class="col-form-label"
+                            >Title</label
+                        >
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="create__post__title"
+                            name="title"
+                            value="new post test"
+                        />
+                        <div
+                            id="create__post__form__error-title"
+                            class="text-danger small mt-1"
+                        ></div>
+                    </div>
+                    <div class="create__post__form__filed">
+                        <label for="message-text" class="col-form-label"
+                            >Description</label
+                        >
+                        <textarea
+                            class="form-control"
+                            id="create__post__description"
+                            name="description"
+                        ></textarea>
+                        <div
+                            id="create__post__form__error-description"
+                            class="text-danger small mt-1"
+                        ></div>
+                    </div>
+                    <div class="create__post__form__filed">
+                        <label for="recipient-name" class="col-form-label"
+                            >Image</label
+                        >
+                        <input
+                            type="file"
+                            class="form-control"
+                            id="rcreate__post__image"
+                            name="image"
+                        />
+                        <div
+                            id="create__post__form__error-image"
+                            class="text-danger small mt-1"
+                        ></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                >
+                    Close
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="create__post__sub__button"
+                >
+                    Create
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- =====// Create Post Modal //========= -->
+<div class="home">
+    <div class="home__container">
+        <div class="home__wrapper">
+            <section class="posts">
+                <div class="posts__cotnainer">
+                    <div class="posts__wrapper">
+                        {% for post in posts %}
+                        {{ PostMacro.render(post, userId) }}
+                        {% else %}
+                        <p>No posts found.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% block Javascript %}
+<script src="{{ asset('javascript/schema/postSchema.js') }}"></script>
+<script src="{{ asset('javascript/auth.js') }}"></script>
+<script src="{{ asset('javascript/services/postServises.js') }}"></script>
+<script src="{{ asset('javascript/pages/home.js') }}"></script>
+{% endblock %}
+<!--============// Block Body //======================  -->
+{% endblock %}

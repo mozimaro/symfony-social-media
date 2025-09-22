@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %} {% block title %}Register Page{% endblock %} {%
+block stylesheets %}
+<link rel="stylesheet" href="{{ asset('css/register.css') }}" />
+{% endblock %} {% block body %}
+
+<div class="register">
+    <div class="register__container">
+        <div class="register__wrapper">
+            <h1 class="register__title">Register</h1>
+            <form
+                method="post"
+                action="{{ path('register_user') }}"
+                class="register__form"
+            >
+                <div>
+                    <label for="email" class="form-label">Email address</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        placeholder="Enter email"
+                    />
+                    <div
+                        id="register__error-email"
+                        class="text-danger small mt-1"
+                    ></div>
+                </div>
+
+                <div>
+                    <label for="email" class="form-label">Username</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="username"
+                        name="username"
+                        placeholder="Enter username"
+                    />
+                    <div
+                        id="register__error-username"
+                        class="text-danger small mt-1"
+                    ></div>
+                </div>
+                <div>
+                    <label for="password" class="form-label">Password</label>
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        name="password"
+                        placeholder="Enter Password"
+                    />
+                    <div
+                        id="register__error-password"
+                        class="text-danger small mt-1"
+                    ></div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100"
+                    id="register-submit-button"
+                >
+                    Register
+                </button>
+            </form>
+
+            <p class="register__footer">
+                If you have account Sign in
+                <a href="{{ path('login_page') }}">Login</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>
+<script src="{{ asset('javascript/schema/authSchema.js') }}"></script>
+<script src="{{ asset('javascript/pages/register.js') }}"></script>
+{% endblock %} {% endblock %}
